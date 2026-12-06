@@ -30,7 +30,8 @@ The tabs are `Measurement Setup`, `Bode Plot`, `Run History` and `Output Log`.
 ## Key features
 
 - Streams each measurement into a Bode (magnitude) plot: |Z| vs frequency, log-log.
-- Saved test profiles for measurement parameters (default profile: `Recommended`).
+- Saved test profiles for measurement parameters. The default `Recommended` profile sweeps 100 kHz to
+  0.1 Hz at 50 mV amplitude, 5 points per decade.
 - Run history tab with low-frequency impedance trend chart and recent-run table.
 - Permanent color bar beside the Bode magnitude axis indicating coating health
   bands (red / yellow / green).
@@ -38,9 +39,10 @@ The tabs are `Measurement Setup`, `Bode Plot`, `Run History` and `Output Log`.
 - Save the Bode data as CSV (to a flash drive when one is plugged in).
 - Export a multi-page PDF report with summary, plots, and run trend history.
 
-## Required CSV format
+## Measurement CSV format
 
-The app expects CSV files with these columns (exact header names required):
+The simulated device replays `11_12_25_test5.csv`, a real measurement in the format the
+potentiostat exports. Its columns (exact header names):
 
 - `Frequency (Hz)`
 - `Z' (Ω)`   (real part)
@@ -95,11 +97,12 @@ With the venv active:
 python app.py
 ```
 
-1. Connect the potentiostat to the Raspberry Pi using USB and power it on.
+1. Connect the potentiostat over USB (or pair it over Bluetooth) and power it on. To try the app without one,
+   pick **Simulated (sample data)** as the device.
 2. Launch the app and click **"Connect"**.
 3. The app scans PalmSens devices over USB first, then Bluetooth.
 4. If connected, click **"Run Test"** to stream and plot EIS data in real time.
-5. Use the "Nyquist Plot" and "Bode Plot" tabs to inspect data, and export CSV from each plot tab.
+5. Read the result on the **Bode Plot** tab and compare runs on **Run History**.
 
 Notes:
 
@@ -126,12 +129,10 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 - Use the export buttons on each plot tab:
   - `Save to Device` saves CSV data.
   - `Save Report (PDF)` exports a PDF report.
-- Nyquist CSV includes `Z_real (Ohm)` and `-Z_imaginary (Ohm)` (plus frequency when available).
 - Bode CSV includes `Frequency (Hz)` and `|Z| (Ohm)`.
 
 ## Future work / Raspberry Pi goals
 
-- Replace the mock connection and CSV workflow with real hardware calls
-  (for example, pypalmsens or other potentiostat libraries).
+- Run on a Raspberry Pi with a touchscreen beside the potentiostat, for field inspections.
 - Add a reproducible dependency lock (e.g., `requirements.lock` or `pip-tools`).
 - Improve diagnosis algorithms and add unit tests for data parsing & plotting.

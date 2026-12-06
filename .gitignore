@@ -6,3 +6,9 @@ venv/
 __pycache__/
 *.pyc
 *.pyo
+# Editor settings with local paths
+.vscode/settings.json
+
+# Runtime output
+cloud_upload_queue/
+test_profiles.json
