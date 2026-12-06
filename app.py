@@ -115,7 +115,7 @@ class EisAnalysisTool:
             textvariable=self.device_var,
             values=["Sensit BT", "Simulated (sample data)"],
             state="readonly",
-            width=18,
+            width=24,
         )
         self.device_combo.grid(row=0, column=2, sticky="w", padx=(0, 10))
 
@@ -2390,6 +2390,7 @@ class EisAnalysisTool:
 
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
         except Exception as e:
             self.log_message(f"Real calibration sequence failed: {e}")
             self.root.after(0, self.show_calibration_status_on_plots, None)
@@ -2403,6 +2404,7 @@ class EisAnalysisTool:
             self.root.after(0, self._safe_set_shared_progress_text, "0%")
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
 
     def run_calibration_sequence(self, filepath):
         """Run simulated test three times; first two runs are calibration passes."""
@@ -2414,6 +2416,7 @@ class EisAnalysisTool:
                 self.root.after(0, self.stop_test_btn.config, {"state": "disabled"})
                 self.measurement_in_progress = False
                 self.stop_requested = False
+                self.root.after(0, self._refresh_top_action_buttons)
                 return
 
             df = pd.read_csv(filepath)
@@ -2424,6 +2427,7 @@ class EisAnalysisTool:
                 self.root.after(0, self.stop_test_btn.config, {"state": "disabled"})
                 self.measurement_in_progress = False
                 self.stop_requested = False
+                self.root.after(0, self._refresh_top_action_buttons)
                 return
 
             freq = pd.to_numeric(df['Frequency (Hz)'], errors='coerce').to_numpy(dtype=float)
@@ -2442,6 +2446,7 @@ class EisAnalysisTool:
                 self.root.after(0, self.stop_test_btn.config, {"state": "disabled"})
                 self.measurement_in_progress = False
                 self.stop_requested = False
+                self.root.after(0, self._refresh_top_action_buttons)
                 return
 
             # Preserve simulated sweep direction (high -> low frequency)
@@ -2532,6 +2537,7 @@ class EisAnalysisTool:
 
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
         except Exception as e:
             self.log_message(f"Calibration sequence failed: {e}")
             self.root.after(0, self.run_test_btn.config, {"state": "normal"})
@@ -2540,6 +2546,7 @@ class EisAnalysisTool:
             self.root.after(0, self._safe_set_shared_progress_text, "0%")
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
 
     def _send_stop_signal_to_instrument(self):
         """Best-effort stop/abort command dispatch for different SDK versions."""
@@ -2844,6 +2851,7 @@ class EisAnalysisTool:
             if manage_lifecycle:
                 self.measurement_in_progress = False
                 self.stop_requested = False
+                self.root.after(0, self._refresh_top_action_buttons)
                 self.root.after(0, self.run_test_btn.config, {"state": "normal"})
                 if self.connection_mode in ("sensit_bt", "sensit_usb") and self.ps_manager is not None:
                     self.root.after(0, self.calibrate_btn.config, {"state": "normal"})
@@ -2933,6 +2941,7 @@ class EisAnalysisTool:
             self.root.after(0, self._safe_set_shared_progress_text, "100%" if not self.stop_requested else "Stopped")
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
 
         except Exception as e:
             self.log_message(f"Error streaming test data: {e}")
@@ -2942,6 +2951,7 @@ class EisAnalysisTool:
             self.root.after(0, self._safe_set_shared_progress_text, "0%")
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
 
     def stream_load_data_messy(self, filepath):
         """Stream a noisy/distorted variant of built-in simulated data for setup quality testing."""
@@ -2953,6 +2963,7 @@ class EisAnalysisTool:
                 self.root.after(0, self.stop_test_btn.config, {"state": "disabled"})
                 self.measurement_in_progress = False
                 self.stop_requested = False
+                self.root.after(0, self._refresh_top_action_buttons)
                 return
 
             df = pd.read_csv(filepath)
@@ -2963,6 +2974,7 @@ class EisAnalysisTool:
                 self.root.after(0, self.stop_test_btn.config, {"state": "disabled"})
                 self.measurement_in_progress = False
                 self.stop_requested = False
+                self.root.after(0, self._refresh_top_action_buttons)
                 return
 
             freq = pd.to_numeric(df['Frequency (Hz)'], errors='coerce').to_numpy(dtype=float)
@@ -2981,6 +2993,7 @@ class EisAnalysisTool:
                 self.root.after(0, self.stop_test_btn.config, {"state": "disabled"})
                 self.measurement_in_progress = False
                 self.stop_requested = False
+                self.root.after(0, self._refresh_top_action_buttons)
                 return
 
             rng = np.random.default_rng(20260226)
@@ -3066,6 +3079,7 @@ class EisAnalysisTool:
             self.root.after(0, self._safe_set_shared_progress_text, "100%" if not self.stop_requested else "Stopped")
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
 
         except Exception as e:
             self.log_message(f"Error streaming messy test data: {e}")
@@ -3075,6 +3089,7 @@ class EisAnalysisTool:
             self.root.after(0, self._safe_set_shared_progress_text, "0%")
             self.measurement_in_progress = False
             self.stop_requested = False
+            self.root.after(0, self._refresh_top_action_buttons)
 
     def update_plots_incremental(self, freq_subset, z_real_subset, z_imag_subset):
         """Update Nyquist and Bode plots with partial data during streaming."""

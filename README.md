@@ -6,6 +6,8 @@ moving the code to a Raspberry Pi and a real potentiostat.
 
 This application is built with tkinter, ttk, matplotlib, and numpy.
 
+![Bode plot of a coated steel sample, with the coating-health bands and the diagnosis](images/bode.png)
+
 ## Try it on Windows (no install)
 
 1. Download `EIS-Analysis-Tool-windows.zip` from the [latest release](https://github.com/sourishv/eis-analysis-tool/releases/latest) and unzip it.
@@ -16,25 +18,24 @@ This application is built with tkinter, ttk, matplotlib, and numpy.
 The Windows build doesn't include the PalmSens SDK. To measure with a real instrument, run from source
 (below) with `pypalmsens` installed.
 
-## What changed vs earlier drafts
+## The app
 
-- The app now loads EIS data from a CSV file (no hardware measurement/simulation
-  button in this PC-test build).
-- The UI tabs are: `Load Measurement`, `Nyquist Plot`, `Bode Plot`, `Output Log`.
-- Plots are interactive (hover shows point info) and can be exported via
-  "Export Nyquist CSV" / "Export Bode CSV" buttons.
+Pick a device (a PalmSens instrument, or **Simulated (sample data)**), connect, and run a test.
+The tabs are `Measurement Setup`, `Bode Plot`, `Run History` and `Output Log`.
+
+| Measurement setup | Output log |
+|---|---|
+| ![Measurement setup: frequency range, amplitude and saved test profiles](images/main_screen.png) | ![Output log of a simulated test run](images/output_log.png) |
 
 ## Key features
 
-- Load EIS data from CSV and plot:
-  - Nyquist: Z_real vs -Z_imaginary
-  - Bode (magnitude): |Z| vs Frequency (log-log)
+- Streams each measurement into a Bode (magnitude) plot: |Z| vs frequency, log-log.
 - Saved test profiles for measurement parameters (default profile: `Recommended`).
 - Run history tab with low-frequency impedance trend chart and recent-run table.
 - Permanent color bar beside the Bode magnitude axis indicating coating health
   bands (red / yellow / green).
 - Simple automated diagnosis based on the low-frequency |Z| value.
-- Export plotted Nyquist/Bode data as CSV from the GUI.
+- Save the Bode data as CSV (to a flash drive when one is plugged in).
 - Export a multi-page PDF report with summary, plots, and run trend history.
 
 ## Required CSV format
