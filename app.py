@@ -113,7 +113,7 @@ class EisAnalysisTool:
         self.device_combo = ttk.Combobox(
             connect_frame,
             textvariable=self.device_var,
-            values=["Sensit BT"],
+            values=["Sensit BT", "Simulated (sample data)"],
             state="readonly",
             width=18,
         )
@@ -643,7 +643,8 @@ class EisAnalysisTool:
         self.run_test_btn.config(state="disabled")
         self._refresh_top_action_buttons()
         self.status_label.config(text="Status: Connecting (USB)...", foreground=self.theme["warning"])
-        threading.Thread(target=self.connect_device, daemon=True).start()
+        target = self.connect_simulated_device if selected_device.startswith("Simulated") else self.connect_device
+        threading.Thread(target=target, daemon=True).start()
 
     def request_cancel_connect(self):
         """Request cancellation of an in-progress real Bluetooth connection attempt."""

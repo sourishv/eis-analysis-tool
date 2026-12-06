@@ -6,6 +6,16 @@ moving the code to a Raspberry Pi and a real potentiostat.
 
 This application is built with tkinter, ttk, matplotlib, and numpy.
 
+## Try it on Windows (no install)
+
+1. Download `EIS-Analysis-Tool-windows.zip` from the [latest release](https://github.com/sourishv/eis-analysis-tool/releases/latest) and unzip it.
+2. Run `EIS Analysis Tool.exe`. Windows SmartScreen warns about apps that aren't code-signed: click **More info → Run anyway**.
+3. Set **Device** to **Simulated (sample data)**, click **Connect**, then **Run Test**. The app streams a real
+   measurement of a coated steel sample and shows the Bode plot, diagnosis and run history.
+
+The Windows build doesn't include the PalmSens SDK. To measure with a real instrument, run from source
+(below) with `pypalmsens` installed.
+
 ## What changed vs earlier drafts
 
 - The app now loads EIS data from a CSV file (no hardware measurement/simulation
